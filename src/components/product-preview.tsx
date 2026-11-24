@@ -1,16 +1,115 @@
 import { useState } from "react";
 import {
-  ArrowUpRight,
+  AudioLines,
   Check,
   Feather,
-  GitBranch,
-  Lightbulb,
+  LayoutDashboard,
   LockKeyhole,
+  Share2,
   Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import brainDumpAsset from "@/assets/brain-dump.jpg.asset.json";
+import draftsAsset from "@/assets/drafts.jpg.asset.json";
+import nextActionAsset from "@/assets/next-action.jpg.asset.json";
 
 export type PreviewMode = "notes" | "map" | "insights";
+
+const screens = [
+  {
+    id: "brain-dump",
+    label: "Brain Dump",
+    icon: AudioLines,
+    src: brainDumpAsset.url,
+    alt: "The Brain Dump screen in the app: one large text area for messy ideas, with Save for later, Where was I and Help actions below it.",
+    caption: "The opening screen. One text area — and you can afford to be messy.",
+  },
+  {
+    id: "dashboard",
+    label: "Dashboard",
+    icon: LayoutDashboard,
+    src: nextActionAsset.url,
+    alt: "The dashboard in the app: counts of projects, conversations, open next actions and facts remembered, with one suggested next action.",
+    caption: "Counts of what is stored, and one next action — never a list of twenty.",
+  },
+  {
+    id: "social-studio",
+    label: "Social Studio",
+    icon: Share2,
+    src: draftsAsset.url,
+    alt: "Social Studio in the app: channel chips, an optional steering box, and a generated LinkedIn draft with copy and delete actions.",
+    caption: "Pick where you post, steer the tone, and generate a draft.",
+  },
+] as const;
+
+type ScreenId = (typeof screens)[number]["id"];
+
+export function AppScreens() {
+  const [screen, setScreen] = useState<ScreenId>("brain-dump");
+  const active = screens.find((item) => item.id === screen) ?? screens[0];
+  return (
+    <>
+      <div className="product-preview is-screens">
+        <div className="preview-top">
+          <div className="window-dots" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </div>
+          <span>Creator Expansion OS</span>
+          <span className="flex items-center gap-1.5">
+            <LockKeyhole size={10} /> Your space, privately
+          </span>
+        </div>
+        <div className="preview-body">
+          <aside className="preview-sidebar">
+            <div className="preview-sidebar-brand mb-5 flex items-center gap-2 text-primary">
+              <Sparkles size={16} />
+              <span className="font-display text-xs">Inside the app</span>
+            </div>
+            <div className="contents" role="tablist" aria-label="Real app screens">
+              {screens.map(({ id, label, icon: Icon }) => (
+                <Button
+                  key={id}
+                  role="tab"
+                  aria-selected={screen === id}
+                  aria-controls="screen-panel"
+                  variant="ghost"
+                  className={`preview-nav ${screen === id ? "active" : ""}`}
+                  onClick={() => setScreen(id)}
+                >
+                  <Icon size={13} />
+                  {label}
+                </Button>
+              ))}
+            </div>
+            <div className="preview-sidebar-bottom mt-auto pt-12 text-[10px] leading-relaxed text-muted-foreground">
+              A little space to think.
+              <br />
+              No right way to start.
+            </div>
+          </aside>
+          <div
+            className="preview-main screen-main"
+            id="screen-panel"
+            role="tabpanel"
+            aria-label={active.label}
+          >
+            <img
+              src={active.src}
+              alt={active.alt}
+              width={620}
+              height={755}
+              className="screen-image"
+            />
+            <p className="screen-caption">{active.caption}</p>
+          </div>
+        </div>
+      </div>
+      <p className="preview-caption">Real screens from the beta</p>
+    </>
+  );
+}
 
 export function MindMap() {
   return (
@@ -83,114 +182,5 @@ export function NotePreview() {
         </p>
       </div>
     </div>
-  );
-}
-
-export function ProductPreview() {
-  const [mode, setMode] = useState<PreviewMode>("notes");
-  const tabs = [
-    { id: "notes" as const, label: "My thoughts", icon: Feather },
-    { id: "map" as const, label: "Mind map", icon: GitBranch },
-    { id: "insights" as const, label: "Insights", icon: Sparkles },
-  ];
-  return (
-    <>
-      <div className="product-preview">
-        <div className="preview-top">
-          <div className="window-dots" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-          </div>
-          <span>Creator Expansion OS</span>
-          <span className="flex items-center gap-1.5">
-            <LockKeyhole size={10} /> Your space, privately
-          </span>
-        </div>
-        <div className="preview-body">
-          <aside className="preview-sidebar">
-            <div className="preview-sidebar-brand mb-5 flex items-center gap-2 text-primary">
-              <Sparkles size={16} />
-              <span className="font-display text-xs">Your thinking space</span>
-            </div>
-            <div className="contents" role="tablist" aria-label="Product preview views">
-              {tabs.map(({ id, label, icon: Icon }) => (
-                <Button
-                  key={id}
-                  role="tab"
-                  aria-selected={mode === id}
-                  aria-controls="preview-panel"
-                  variant="ghost"
-                  className={`preview-nav ${mode === id ? "active" : ""}`}
-                  onClick={() => setMode(id)}
-                >
-                  <Icon size={13} />
-                  {label}
-                </Button>
-              ))}
-            </div>
-            <div className="preview-sidebar-bottom mt-auto pt-12 text-[10px] leading-relaxed text-muted-foreground">
-              A little space to think.
-              <br />
-              No right way to start.
-            </div>
-          </aside>
-          <div
-            className="preview-main"
-            id="preview-panel"
-            role="tabpanel"
-            aria-label={tabs.find((tab) => tab.id === mode)?.label}
-          >
-            {mode === "notes" ? (
-              <>
-                <h3 className="preview-greeting">A softer place to land.</h3>
-                <p className="preview-sub">All the thoughts. None of the pressure.</p>
-                <div className="note-area">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[10px] text-primary">What’s on your mind?</span>
-                    <Feather size={13} className="text-muted-foreground" />
-                  </div>
-                  <p>
-                    i have so many ideas for the newsletter but i keep getting stuck on where to
-                    start. maybe i just need to go for a walk first. also that thing about creative
-                    energy…
-                  </p>
-                  <div className="mt-3 flex items-center gap-2 text-[9px] text-muted-foreground">
-                    <Check size={11} /> Room for the unfinished thoughts
-                  </div>
-                </div>
-                <div className="insight-row">
-                  <Lightbulb size={17} className="mt-1 shrink-0 text-primary" />
-                  <div>
-                    <h4 className="text-xs">There’s a thread here.</h4>
-                    <p>
-                      You’re exploring the connection between space, energy, and your creative work.
-                    </p>
-                  </div>
-                  <ArrowUpRight size={14} className="ml-auto shrink-0 text-muted-foreground" />
-                </div>
-              </>
-            ) : mode === "map" ? (
-              <>
-                <h3 className="preview-greeting">It’s all connected.</h3>
-                <p className="preview-sub">Your thoughts don’t have to move in a straight line.</p>
-                <div className="mt-6">
-                  <MindMap />
-                </div>
-              </>
-            ) : (
-              <>
-                <h3 className="preview-greeting">Getting to know your rhythm.</h3>
-                <p className="preview-sub">Small observations. A little more self-understanding.</p>
-                <div className="note-area">
-                  <InsightPreview />
-                </div>
-              </>
-            )}
-          </div>
-        </div>
-      </div>
-      <p className="preview-caption">Illustrative product preview</p>
-    </>
   );
 }

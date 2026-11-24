@@ -23,4 +23,7 @@ describe("Product availability and pricing", () => {
     expect(product.freeToStart).toBe(true);
     expect(product.paywall).toBe("premium-model-access");
   });
+  it("points free-start buttons at the live app", () => {
+    expect(product.appUrl).toBe("https://creatoros.indigos.uk/");
+  });
 });

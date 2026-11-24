@@ -1,5 +1,5 @@
 export const product = {
-  appUrl: null as string | null,
+  appUrl: "https://creatoros.indigos.uk/",
   telegramUrl: "https://t.me/CreatorNDbot",
   contactEmail: "hello@indigos.uk",
   freeToStart: true,

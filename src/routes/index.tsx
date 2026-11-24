@@ -27,10 +27,10 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import {
+  AppScreens,
   InsightPreview,
   MindMap,
   NotePreview,
-  ProductPreview,
   type PreviewMode,
 } from "@/components/product-preview";
 import { product } from "@/lib/product";
@@ -65,7 +65,7 @@ function StartButton({
   if (product.appUrl)
     return (
       <Button asChild variant="gold" size={compact ? "default" : "cta"}>
-        <a href={product.appUrl}>
+        <a href={product.appUrl} target="_blank" rel="noopener noreferrer">
           {label}
           <ArrowUpRight size={14} />
         </a>
@@ -245,7 +245,7 @@ function Index() {
               </Button>
             </div>
             <p className="hero-fineprint">Free to start. No perfect routines required.</p>
-            <ProductPreview />
+            <AppScreens />
             <div className="trust-line">
               <span>
                 <ShieldCheck size={13} /> Private by design
