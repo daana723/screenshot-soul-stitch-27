@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Keep the marketing experience on the index route with section anchors, because the requested site is explicitly one scrolling page.
+- Keep product availability and pricing rules in a shared browser-safe data module with focused tests, so upcoming capabilities cannot be presented as live.
+- Show illustrative previews as illustrations, not app screenshots, until owner-provided assets are available.
