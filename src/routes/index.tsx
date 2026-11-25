@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import {
   ArrowUpRight,
-  AudioLines,
   Check,
   ChevronDown,
   Feather,
@@ -67,23 +66,24 @@ function StartButton({ compact = false }: { compact?: boolean }) {
 const differences = [
   {
     icon: Sparkles,
+    number: "01",
+    cue: "BUILT FOR YOUR KIND OF MIND",
     title: "A fine-tuned ND model",
     copy: "Tuned for non-linear thinking, not generic productivity advice.",
   },
   {
     icon: Lightbulb,
+    number: "02",
+    cue: "ADAPTATION, BY YOUR CHOICE",
     title: "Self-recursive adaptation",
     copy: "A toggle, on or off by your choice. When it’s on, Creator Expansion learns from your patterns and adapts to how you actually work over time.",
   },
   {
     icon: Feather,
+    number: "03",
+    cue: "A CONTINUING THREAD",
     title: "Memory that carries",
     copy: "The same conversation continues later and on another device. Nothing evaporates overnight.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Private by design",
-    copy: "No trackers on this page. Nothing sold. Your words are yours.",
   },
 ];
 const steps = [
@@ -208,17 +208,15 @@ function Index() {
             <div className="eyebrow">
               <Sparkles size={13} /> FOR MINDS THAT DON’T MOVE IN STRAIGHT LINES
             </div>
-            <h1>
-              Creator Expansion<span className="hero-byline">by Indigos</span>
-            </h1>
-            <p className="hero-tagline">
-              From a messy brain dump
-              <br className="hidden sm:block" /> to something people can find.
-            </p>
+            <h1>Creator Expansion</h1>
+            <p className="hero-tagline">Your mind. A little more room.</p>
             <p className="hero-copy">
-              A capacity-aware workspace for neurodivergent solo creators. Say the messy version of
-              an idea — get back one clear reading, one next action sized to today, and drafts in
-              your own wording, not a template voice.
+              A calmer thinking space for your wonderfully non-linear mind.
+              <br className="hidden sm:block" /> Untangle your thoughts, find your patterns, and
+              create at your pace.
+            </p>
+            <p className="hero-promise">
+              One clear reading. One next step sized to today. Drafts in your own words.
             </p>
             <div className="hero-actions">
               <StartButton />
@@ -229,7 +227,7 @@ function Index() {
                 </a>
               </Button>
             </div>
-            <p className="hero-fineprint">Full access. No commitment. Free for 3 days.</p>
+            <p className="hero-fineprint">Free for 3 days. No perfect routines required.</p>
             <div className="trust-line">
               <span>
                 <Send size={13} /> Browser & Telegram
@@ -247,15 +245,14 @@ function Index() {
         <section className="section problem-section">
           <div className="page-width problem-inner">
             <div>
-              <p className="section-kicker">THE BLANK PAGE IS THE WALL</p>
+              <p className="section-kicker">NOT ANOTHER WAY TO DO MORE</p>
               <h2 className="section-title">
-                12 half-started projects.
-                <br />0 posted today.
+                Built for how your mind
+                <br /> actually works.
               </h2>
               <p className="section-description">
-                That’s not laziness. It’s a workflow built for a brain that doesn’t work that way.
-                The blank page is the wall — so Creator Expansion starts you from what you already
-                wrote, in your own words.
+                You don’t need to become a different person to make things. You need a space that
+                makes sense for you.
               </p>
             </div>
             <blockquote className="pull-quote">
@@ -265,8 +262,8 @@ function Index() {
         </section>
         <section id="how-it-works" className="section tonal-band">
           <div className="page-width">
-            <p className="section-kicker">HOW IT WORKS · AVAILABLE NOW</p>
-            <h2 className="section-title">Start with the messy version.</h2>
+            <p className="section-kicker">LESS FRICTION. MORE BREATHING ROOM.</p>
+            <h2 className="section-title">Start where you are.</h2>
             <div className="steps">
               {steps.map((step) => (
                 <div key={step.n}>
@@ -279,20 +276,39 @@ function Index() {
           </div>
         </section>
         <section id="why" className="section difference-section">
-          <div className="page-width">
-            <p className="section-kicker">WHY IT’S DIFFERENT</p>
-            <h2 className="section-title">
-              It doesn’t just remember.
-              <br />
-              <em className="text-primary">It adapts.</em>
-            </h2>
-            <div className="value-grid">
-              {differences.map(({ icon: Icon, title: heading, copy }) => (
-                <div key={heading}>
-                  <Icon className="value-icon" />
-                  <h3>{heading}</h3>
-                  <p className="body-copy">{copy}</p>
-                </div>
+          <div className="page-width difference-layout">
+            <div className="difference-intro">
+              <p className="section-kicker">A DIFFERENT KIND OF SIDEKICK</p>
+              <h2 className="difference-title">
+                Not a tidier mind.
+                <br />
+                <em>
+                  A space that
+                  <br />
+                  {" "}fits yours.
+                </em>
+              </h2>
+              <p className="section-description">
+                It doesn’t just remember. It adapts — when you want it to.
+              </p>
+              <div className="difference-signature" aria-hidden="true">
+                <Sparkles strokeWidth={1} />
+                <span>Thought → clarity → a little momentum</span>
+              </div>
+            </div>
+            <div className="difference-details">
+              {differences.map(({ icon: Icon, number, cue, title: heading, copy }) => (
+                <article className="difference-item" key={heading}>
+                  <span className="difference-number">{number}</span>
+                  <div>
+                    <p className="difference-cue">
+                      <Icon size={14} strokeWidth={1.4} />
+                      {cue}
+                    </p>
+                    <h3>{heading}</h3>
+                    <p className="body-copy">{copy}</p>
+                  </div>
+                </article>
               ))}
             </div>
           </div>
@@ -303,10 +319,13 @@ function Index() {
               <LockKeyhole className="privacy-symbol" />
               <div>
                 <p className="section-kicker">YOUR WORDS ARE YOURS</p>
-                <h2 className="section-title">A private space. A continuing thread.</h2>
+                <h2 className="section-title">A private space means private.</h2>
                 <p className="section-description">
                   Your projects, conversations and remembered facts are stored against your account,
                   so your work continues across devices. Never sold. Never shared.
+                </p>
+                <p className="body-copy mt-4">
+                  Your inner world belongs to you — not to someone else’s business model.
                 </p>
                 <Button asChild variant="link" className="mt-5 h-auto p-0">
                   <a href={product.telegramUrl} target="_blank" rel="noopener noreferrer">
@@ -428,9 +447,13 @@ function Index() {
         <section className="final-cta">
           <div className="page-width">
             <Sparkles size={24} strokeWidth={1.2} className="mx-auto mb-6 text-primary" />
-            <h2 className="section-title">Bring the messy version.</h2>
+            <h2 className="section-title">
+              You don’t need a tidier mind.
+              <br />
+              Just a little more room.
+            </h2>
             <p className="section-description mx-auto mb-7">
-              One clear reading. One next action. A little more room.
+              Bring your thoughts as they are. We’ll start there.
             </p>
             <StartButton />
             <p className="hero-fineprint">Free for 3 days. Always at your pace.</p>
@@ -440,7 +463,7 @@ function Index() {
       <footer className="footer">
         <div className="page-width footer-inner">
           <div>
-            <span className="font-display text-base">© Creator Expansion by Indigos</span>
+            <span className="font-display text-base">© Creator Expansion</span>
             <p className="mt-2 text-xs text-muted-foreground">Indigo Atelier, West London</p>
           </div>
           <div className="flex flex-wrap gap-6 text-sm text-muted-foreground">

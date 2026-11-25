@@ -7,3 +7,6 @@
 - [x] Deepen the indigo background and subtle gold gradients.
 - [x] Add and verify a branded social sharing image.
 - [x] Verify the updated page on desktop and mobile.
+- [x] Keep “by Indigos” only in the top-left brand and restore the original warm copy.
+- [x] Give the model, opt-in adaptation, and memory a distinctive editorial presentation.
+- [x] Verify the refined page on desktop and mobile.
