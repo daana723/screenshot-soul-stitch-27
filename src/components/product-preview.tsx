@@ -56,7 +56,7 @@ export function AppScreens() {
             <i />
             <i />
           </div>
-          <span>Creator Expansion OS</span>
+          <span>Creator Expansion</span>
           <span className="flex items-center gap-1.5">
             <LockKeyhole size={10} /> Your space, privately
           </span>
@@ -106,7 +106,7 @@ export function AppScreens() {
           </div>
         </div>
       </div>
-      <p className="preview-caption">Real screens from the beta</p>
+      <p className="preview-caption">Inside Creator Expansion</p>
     </>
   );
 }

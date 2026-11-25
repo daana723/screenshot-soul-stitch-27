@@ -6,9 +6,6 @@ import {
   Check,
   ChevronDown,
   Feather,
-  GitBranch,
-  Globe2,
-  KeyRound,
   Lightbulb,
   LockKeyhole,
   Menu,
@@ -16,7 +13,6 @@ import {
   Send,
   ShieldCheck,
   Sparkles,
-  Sprout,
   X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -26,19 +22,16 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import {
-  AppScreens,
-  InsightPreview,
-  MindMap,
-  NotePreview,
-  type PreviewMode,
-} from "@/components/product-preview";
+import { AppScreens } from "@/components/product-preview";
 import { product } from "@/lib/product";
 import contourAsset from "@/assets/quiet-contours.png.asset.json";
+import shareAsset from "@/assets/creator-expansion-share.png.asset.json";
 
-const title = "Creator Expansion OS — A calmer space for your creative mind";
+const title = "Creator Expansion by Indigos — A capacity-aware creator workspace";
 const description =
-  "A private, neurodivergent-friendly thinking space. Turn brain-dumps into clarity, connect your ideas, discover your patterns, and think on the go with Telegram. Free to start.";
+  "From a messy brain dump to one clear reading, one next action and drafts in your own words. A capacity-aware workspace for neurodivergent solo creators. Free for 3 days.";
+const siteUrl = "https://creator-expansion.lovable.app";
+const shareUrl = new URL(shareAsset.url, siteUrl).href;
 export const Route = createFileRoute("/")({
   component: Index,
   head: () => ({
@@ -48,113 +41,96 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "/" },
+      { property: "og:url", content: siteUrl },
+      { property: "og:image", content: shareUrl },
+      {
+        property: "og:image:alt",
+        content: "Creator Expansion by Indigos — From a messy brain dump to one clear next step.",
+      },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: shareUrl },
     ],
-    links: [{ rel: "canonical", href: "/" }],
+    links: [{ rel: "canonical", href: siteUrl }],
   }),
 });
 
-function StartButton({
-  label = "Try it free",
-  compact = false,
-}: {
-  label?: string;
-  compact?: boolean;
-}) {
-  if (product.appUrl)
-    return (
-      <Button asChild variant="gold" size={compact ? "default" : "cta"}>
-        <a href={product.appUrl} target="_blank" rel="noopener noreferrer">
-          {label}
-          <ArrowUpRight size={14} />
-        </a>
-      </Button>
-    );
+function StartButton({ compact = false }: { compact?: boolean }) {
   return (
-    <Button
-      variant="gold"
-      size={compact ? "default" : "cta"}
-      disabled
-      title="The app link is awaiting confirmation"
-    >
-      {label}
-      <ArrowUpRight size={14} />
+    <Button asChild variant="gold" size={compact ? "default" : "cta"}>
+      <a href={product.appUrl} target="_blank" rel="noopener noreferrer">
+        {compact ? "Try free" : "Try it free for 3 days"}
+        <ArrowUpRight size={14} />
+      </a>
     </Button>
   );
 }
-
-const values = [
+const differences = [
   {
-    icon: AudioLines,
-    title: "Messy is welcome here",
-    copy: "Half-formed ideas. Tangents. All of it. Start with what’s in your head, not a perfect plan.",
-  },
-  {
-    icon: GitBranch,
-    title: "Think outside the list",
-    copy: "See the connections between your thoughts. Follow your own threads, in your own order.",
+    icon: Sparkles,
+    title: "A fine-tuned ND model",
+    copy: "Tuned for non-linear thinking, not generic productivity advice.",
   },
   {
     icon: Lightbulb,
-    title: "Understand your rhythm",
-    copy: "Notice the patterns in how you think and create. More self-understanding, less self-judgment.",
+    title: "Self-recursive adaptation",
+    copy: "A toggle, on or off by your choice. When it’s on, Creator Expansion learns from your patterns and adapts to how you actually work over time.",
   },
   {
-    icon: Sprout,
-    title: "Create without the push",
-    copy: "Make room for ideas and small next steps. Your energy gets a say, too.",
+    icon: Feather,
+    title: "Memory that carries",
+    copy: "The same conversation continues later and on another device. Nothing evaporates overnight.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Private by design",
+    copy: "No trackers on this page. Nothing sold. Your words are yours.",
   },
 ];
-const walkthrough = {
-  notes: {
-    kicker: "FROM A TANGLE TO A THREAD",
-    title: "Let it all out. Find a little clarity.",
-    copy: "Put the thoughts down just as they arrive. Creator Expansion OS helps turn your brain-dump into structured notes and useful insights—without sanding away what makes your thinking yours.",
-  },
-  map: {
-    kicker: "MAKE ROOM FOR NON-LINEAR THINKING",
-    title: "See the connections, not just the tasks.",
-    copy: "Explore your thoughts in a mind map. Connect ideas, follow unexpected threads, and see a bigger picture that a straight-line to-do list can miss.",
-  },
-  insights: {
-    kicker: "A LITTLE MORE SELF-UNDERSTANDING",
-    title: "Your patterns have something to tell you.",
-    copy: "The cognitive insight engine surfaces connections over time. Get to know your creative rhythms and recurring themes, with reflections that support you rather than judge you.",
-  },
-};
-const faqs = [
+const steps = [
+  { n: "01", title: "Brain dump", text: "Say the messy version. You can afford to be." },
   {
-    q: "Do I need to be a creator—or have a diagnosis?",
-    a: "No. This is a thinking space for neurodivergent adults and anyone who finds traditional productivity tools overwhelming. You don’t need a diagnosis, a content calendar, or a finished idea to start.",
+    n: "02",
+    title: "One clear reading",
+    text: "One reading of what you wrote, at most one question, one next action.",
   },
+  {
+    n: "03",
+    title: "Drafts for your channels",
+    text: "LinkedIn, Instagram, TikTok, Pinterest or X, written from the project you’re on.",
+  },
+  {
+    n: "04",
+    title: "Memory that carries",
+    text: "Projects, conversations and remembered facts are stored against your account. Tomorrow starts where you stopped, on any device.",
+  },
+];
+const faqs = [
+  { q: "Do I need a diagnosis to use Creator Expansion?", a: "No." },
   {
     q: "What can I use right now?",
-    a: "Brain-dump structuring, mind maps, cognitive insights, Telegram check-ins, multilingual support, and BYOK or managed model options are live now. Scheduling and automated cross-platform posting are on the roadmap, not available yet.",
+    a: "Brain dump, one reading and one next action, drafts for five channels, persistent memory, and Telegram capture.",
+  },
+  { q: "What does the free 3 days include?", a: "The full app. Full access, no commitment." },
+  {
+    q: "What happens to my words?",
+    a: "They’re stored against your account so your work continues across devices. Never sold, never shared.",
   },
   {
-    q: "Is it really free to start?",
-    a: "Yes. You can start for free. The paywall is only for premium model access—not a requirement to begin exploring your thoughts.",
+    q: "How can I pay for premium model access?",
+    a: "Choose a $3 credit pack or a one-time payment. The one-time amount is still being decided; we’ll show it clearly before you pay.",
   },
   {
-    q: "What does local-first mean for my privacy?",
-    a: "Your thinking space is designed around local-first, privacy-respecting use. Your data isn’t mined. AI processing depends on the model you choose, so check that provider’s data terms before sharing sensitive information.",
-  },
-  {
-    q: "Can I use my own AI key, or think on the go?",
-    a: "Both. Bring your own key (BYOK) or use managed models. Pair your account with the Creator Expansion OS Telegram bot to check in and capture thoughts while you’re away from your desk.",
+    q: "Does it adapt automatically?",
+    a: "No. Self-recursive adaptation is opt-in. You choose whether the toggle is on or off.",
   },
 ];
-
 function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [feature, setFeature] = useState<PreviewMode>("notes");
-  const active = walkthrough[feature];
   const nav = [
-    { label: "Why it’s different", href: "#why" },
     { label: "How it works", href: "#how-it-works" },
-    { label: "Features", href: "#features" },
+    { label: "Why it’s different", href: "#why" },
     { label: "Pricing", href: "#pricing" },
+    { label: "FAQ", href: "#faq" },
   ];
   return (
     <div>
@@ -166,12 +142,16 @@ function Index() {
       </a>
       <header className="site-header">
         <div className="page-width flex h-full items-center justify-between gap-5">
-          <a href="#" aria-label="Creator Expansion OS home" className="flex items-center gap-3">
+          <a
+            href="#"
+            aria-label="Creator Expansion by Indigos home"
+            className="flex items-center gap-3"
+          >
             <span className="brand-mark">
               <Sparkles size={19} strokeWidth={1.3} />
             </span>
             <span className="brand-name">
-              Creator Expansion OS<small>A little space. A lot of possibility.</small>
+              Creator Expansion<small>by Indigos</small>
             </span>
           </a>
           <nav className="hidden items-center gap-7 lg:flex" aria-label="Main navigation">
@@ -228,12 +208,17 @@ function Index() {
             <div className="eyebrow">
               <Sparkles size={13} /> FOR MINDS THAT DON’T MOVE IN STRAIGHT LINES
             </div>
-            <h1>Creator Expansion OS</h1>
-            <p className="hero-tagline">Your mind. A little more room.</p>
+            <h1>
+              Creator Expansion<span className="hero-byline">by Indigos</span>
+            </h1>
+            <p className="hero-tagline">
+              From a messy brain dump
+              <br className="hidden sm:block" /> to something people can find.
+            </p>
             <p className="hero-copy">
-              A calmer thinking space for your wonderfully non-linear mind.
-              <br className="hidden sm:block" /> Untangle your thoughts, find your patterns, and
-              create at your pace.
+              A capacity-aware workspace for neurodivergent solo creators. Say the messy version of
+              an idea — get back one clear reading, one next action sized to today, and drafts in
+              your own wording, not a template voice.
             </p>
             <div className="hero-actions">
               <StartButton />
@@ -244,70 +229,46 @@ function Index() {
                 </a>
               </Button>
             </div>
-            <p className="hero-fineprint">Free to start. No perfect routines required.</p>
-            <AppScreens />
+            <p className="hero-fineprint">Full access. No commitment. Free for 3 days.</p>
             <div className="trust-line">
               <span>
-                <ShieldCheck size={13} /> Private by design
+                <Send size={13} /> Browser & Telegram
               </span>
               <span>
-                <Globe2 size={13} /> Think in your language
+                <Feather size={13} /> Memory across devices
               </span>
               <span>
-                <Feather size={13} /> Made for your kind of mind
+                <ShieldCheck size={13} /> Your words stay yours
               </span>
             </div>
+            <AppScreens />
           </div>
         </section>
-        <section id="why" className="section">
-          <div className="page-width">
-            <p className="section-kicker">NOT ANOTHER WAY TO DO MORE</p>
-            <h2 className="section-title">
-              Built for how your mind
-              <br className="hidden sm:block" /> actually works.
-            </h2>
-            <p className="section-description">
-              You don’t need to become a different person to make things.
-              <br className="hidden sm:block" /> You need a space that makes sense for you.
-            </p>
-            <div className="value-grid">
-              {values.map(({ icon: Icon, title: valueTitle, copy }) => (
-                <div key={valueTitle}>
-                  <Icon className="value-icon" />
-                  <h3>{valueTitle}</h3>
-                  <p className="body-copy">{copy}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-        <section id="how-it-works" className="section bg-panel">
-          <div className="page-width">
-            <div className="text-center">
-              <p className="section-kicker">LESS FRICTION. MORE BREATHING ROOM.</p>
-              <h2 className="section-title">Start where you are.</h2>
-              <p className="section-description mx-auto">
-                No elaborate setup. No new system to master.
+        <section className="section problem-section">
+          <div className="page-width problem-inner">
+            <div>
+              <p className="section-kicker">THE BLANK PAGE IS THE WALL</p>
+              <h2 className="section-title">
+                12 half-started projects.
+                <br />0 posted today.
+              </h2>
+              <p className="section-description">
+                That’s not laziness. It’s a workflow built for a brain that doesn’t work that way.
+                The blank page is the wall — so Creator Expansion starts you from what you already
+                wrote, in your own words.
               </p>
             </div>
+            <blockquote className="pull-quote">
+              “You know exactly what to post — until you have to write it.”
+            </blockquote>
+          </div>
+        </section>
+        <section id="how-it-works" className="section tonal-band">
+          <div className="page-width">
+            <p className="section-kicker">HOW IT WORKS · AVAILABLE NOW</p>
+            <h2 className="section-title">Start with the messy version.</h2>
             <div className="steps">
-              {[
-                {
-                  n: "01",
-                  title: "Let the thoughts land",
-                  text: "Brain-dump an idea, a feeling, or everything at once. You can be unfinished here.",
-                },
-                {
-                  n: "02",
-                  title: "Find the threads",
-                  text: "Turn the tangle into structured notes. See connections in your mind map and insights.",
-                },
-                {
-                  n: "03",
-                  title: "Take your next small step",
-                  text: "Return to an idea, notice a pattern, or make a little something. At a pace that feels like yours.",
-                },
-              ].map((step) => (
+              {steps.map((step) => (
                 <div key={step.n}>
                   <p className="step-number">{step.n}</p>
                   <h3>{step.title}</h3>
@@ -317,91 +278,22 @@ function Index() {
             </div>
           </div>
         </section>
-        <section id="features" className="section">
+        <section id="why" className="section difference-section">
           <div className="page-width">
-            <p className="section-kicker">A SIDEKICK FOR YOUR THINKING</p>
+            <p className="section-kicker">WHY IT’S DIFFERENT</p>
             <h2 className="section-title">
-              From scattered thoughts
-              <br className="hidden sm:block" /> to something that feels like you.
+              It doesn’t just remember.
+              <br />
+              <em className="text-primary">It adapts.</em>
             </h2>
-            <div className="feature-tabs" role="tablist" aria-label="Explore available features">
-              {[
-                { id: "notes" as const, label: "Brain-dump", icon: Feather },
-                { id: "map" as const, label: "Mind map", icon: GitBranch },
-                { id: "insights" as const, label: "Cognitive insights", icon: Sparkles },
-              ].map(({ id, label, icon: Icon }) => (
-                <Button
-                  key={id}
-                  variant="tab"
-                  role="tab"
-                  aria-selected={feature === id}
-                  data-active={feature === id}
-                  aria-controls="feature-panel"
-                  onClick={() => setFeature(id)}
-                >
-                  <Icon />
-                  {label}
-                </Button>
-              ))}
-            </div>
-            <div className="feature-layout" id="feature-panel" role="tabpanel" aria-label={feature}>
-              <div>
-                <span className="status-label">
-                  <span className="live-dot" /> AVAILABLE NOW
-                </span>
-                <p className="section-kicker mt-5">{active.kicker}</p>
-                <h3>{active.title}</h3>
-                <p className="body-copy">{active.copy}</p>
-              </div>
-              <div>
-                <div className="feature-visual">
-                  {feature === "notes" ? (
-                    <NotePreview />
-                  ) : feature === "map" ? (
-                    <>
-                      <div className="mb-5 flex items-center gap-2 text-xs text-primary">
-                        <GitBranch size={14} /> A little perspective
-                      </div>
-                      <MindMap />
-                    </>
-                  ) : (
-                    <InsightPreview />
-                  )}
+            <div className="value-grid">
+              {differences.map(({ icon: Icon, title: heading, copy }) => (
+                <div key={heading}>
+                  <Icon className="value-icon" />
+                  <h3>{heading}</h3>
+                  <p className="body-copy">{copy}</p>
                 </div>
-                <p className="feature-note">Illustrative example</p>
-              </div>
-            </div>
-            <div className="feature-bottom">
-              <div>
-                <Send size={21} strokeWidth={1.3} className="text-primary" />
-                <h4>Your sidekick, on Telegram</h4>
-                <p className="body-copy">
-                  Pair your account, check in, and catch a thought while it’s fresh. A thinking
-                  space that comes along with you.
-                </p>
-                <Button asChild variant="link" className="mt-3 h-auto p-0 text-xs">
-                  <a href={product.telegramUrl} target="_blank" rel="noopener noreferrer">
-                    Open Telegram bot
-                    <ArrowUpRight />
-                  </a>
-                </Button>
-              </div>
-              <div>
-                <Globe2 size={21} strokeWidth={1.3} className="text-primary" />
-                <h4>Your thoughts. Your language.</h4>
-                <p className="body-copy">
-                  Multilingual support gives you room to express yourself in the language that feels
-                  natural to you.
-                </p>
-              </div>
-              <div>
-                <KeyRound size={21} strokeWidth={1.3} className="text-primary" />
-                <h4>A choice in how you use AI</h4>
-                <p className="body-copy">
-                  Use managed models for a simpler start, or bring your own key. Premium models are
-                  there when you want them.
-                </p>
-              </div>
+              ))}
             </div>
           </div>
         </section>
@@ -410,16 +302,19 @@ function Index() {
             <div className="privacy-inner">
               <LockKeyhole className="privacy-symbol" />
               <div>
-                <p className="section-kicker">YOUR MIND IS NOT A DATA SOURCE</p>
-                <h2 className="section-title">A private space means private.</h2>
+                <p className="section-kicker">YOUR WORDS ARE YOURS</p>
+                <h2 className="section-title">A private space. A continuing thread.</h2>
                 <p className="section-description">
-                  Local-first and privacy-respecting by design. Your thoughts aren’t mined. Your
-                  inner world belongs to you—not to someone else’s business model.
+                  Your projects, conversations and remembered facts are stored against your account,
+                  so your work continues across devices. Never sold. Never shared.
                 </p>
-                <p className="body-copy mt-4">
-                  When using AI, your chosen model provider’s data terms apply. You stay in control
-                  of what you share.
-                </p>
+                <Button asChild variant="link" className="mt-5 h-auto p-0">
+                  <a href={product.telegramUrl} target="_blank" rel="noopener noreferrer">
+                    <MessageCircle size={15} />
+                    Open Telegram bot
+                    <ArrowUpRight />
+                  </a>
+                </Button>
               </div>
             </div>
           </div>
@@ -427,9 +322,10 @@ function Index() {
         <section id="pricing" className="section">
           <div className="page-width text-center">
             <p className="section-kicker">START SMALL. KEEP YOUR OPTIONS OPEN.</p>
-            <h2 className="section-title">Room to think, free to start.</h2>
+            <h2 className="section-title">Free for {product.freeTrialDays} days.</h2>
             <p className="section-description mx-auto">
-              The paywall is for premium models. Not for permission to begin.
+              Full access, no commitment. If it’s not for you, walk away — no hard feelings, no dark
+              patterns.
             </p>
             <div className="pricing-grid">
               <div className="free-plan">
@@ -438,15 +334,15 @@ function Index() {
                 </span>
                 <h3 className="mt-3">Your thinking space</h3>
                 <p className="plan-price">
-                  Free <small>to start</small>
+                  Free <small>for {product.freeTrialDays} days</small>
                 </p>
                 <ul className="plan-list">
                   {[
-                    "Brain-dumps, structured notes & insights",
-                    "Non-linear mind maps",
-                    "Personal cognitive patterns",
-                    "Telegram & multilingual support",
-                    "Local-first, privacy-respecting design",
+                    "The full app",
+                    "One clear reading & one next action",
+                    "Drafts for five channels",
+                    "Memory across sessions & devices",
+                    "Browser & Telegram capture",
                   ].map((text) => (
                     <li key={text}>
                       <Check />
@@ -459,26 +355,30 @@ function Index() {
               <div className="paid-plan">
                 <div className="flex items-center gap-2 text-primary">
                   <Sparkles size={16} />
-                  <span className="text-[10px]">WHEN YOU WANT A LITTLE MORE</span>
+                  <span className="text-xs">WHEN YOU WANT A LITTLE MORE</span>
                 </div>
                 <h3 className="mt-4">Premium model access</h3>
                 <p className="body-copy mt-4">
-                  More model choice, when it’s useful to you. Keep the same gentle thinking space.
+                  Choose a credit pack or a one-time payment. More model choice, when it’s useful to
+                  you.
                 </p>
-                <ul className="plan-list">
-                  {[
-                    "Access to premium managed models",
-                    "Bring your own key as an alternative",
-                    "Choose what works for your needs",
-                  ].map((text) => (
-                    <li key={text}>
-                      <Check />
-                      {text}
-                    </li>
-                  ))}
-                </ul>
-                <Button asChild variant="quiet" size="cta">
-                  <a href={`mailto:${product.contactEmail}?subject=Premium%20model%20pricing`}>
+                <div className="payment-option">
+                  <span>Credit pack</span>
+                  <strong>
+                    ${product.creditPackPrice}
+                    <small> USD / pack</small>
+                  </strong>
+                </div>
+                <div className="payment-option">
+                  <span>One-time payment</span>
+                  <span className="text-muted-foreground">Price to be confirmed</span>
+                </div>
+                <p className="body-copy mt-5">
+                  We’re still deciding the one-time amount. You’ll see the price clearly before you
+                  pay.
+                </p>
+                <Button asChild variant="quiet" size="cta" className="mt-6">
+                  <a href={`mailto:${product.contactEmail}?subject=Premium%20model%20access`}>
                     Ask about premium access
                     <ArrowUpRight />
                   </a>
@@ -487,33 +387,26 @@ function Index() {
             </div>
           </div>
         </section>
-        <section id="roadmap" className="section bg-panel">
+        <section id="roadmap" className="section tonal-band">
           <div className="page-width roadmap-inner">
             <div>
               <p className="section-kicker">ON THE ROADMAP</p>
-              <h2 className="section-title">What’s coming next.</h2>
+              <h2 className="section-title">Scheduled posting.</h2>
               <p className="section-description">
-                Scheduling and automated posting across platforms.
-                <br className="hidden sm:block" /> A little less admin between the idea and the
-                world.
+                In progress. We’ll call it available when it genuinely works. Everything above is
+                live today.
               </p>
             </div>
-            <div className="max-w-xs">
-              <span className="upcoming-label">UPCOMING · NOT AVAILABLE YET</span>
-              <p className="body-copy mt-4">
-                We’re building toward it thoughtfully. For now, your thinking and creating space is
-                ready when you are.
-              </p>
-            </div>
+            <span className="upcoming-label">UPCOMING · NOT AVAILABLE YET</span>
           </div>
         </section>
         <section id="faq" className="section">
           <div className="page-width faq-layout">
             <div>
-              <p className="section-kicker">A FEW THINGS YOU MIGHT BE WONDERING</p>
-              <h2 className="section-title">A little more clarity.</h2>
+              <p className="section-kicker">A LITTLE MORE CLARITY</p>
+              <h2 className="section-title">Your questions.</h2>
               <p className="body-copy mt-5">Something else on your mind?</p>
-              <Button asChild variant="link" className="h-auto p-0 text-xs">
+              <Button asChild variant="link" className="h-auto p-0">
                 <a href={`mailto:${product.contactEmail}`}>
                   Say hello
                   <ArrowUpRight />
@@ -523,7 +416,7 @@ function Index() {
             <Accordion type="single" collapsible>
               {faqs.map((faq, index) => (
                 <AccordionItem key={faq.q} value={`faq-${index}`}>
-                  <AccordionTrigger className="py-5 text-[13px] leading-relaxed">
+                  <AccordionTrigger className="py-5 text-base leading-relaxed">
                     {faq.q}
                   </AccordionTrigger>
                   <AccordionContent className="body-copy">{faq.a}</AccordionContent>
@@ -535,26 +428,22 @@ function Index() {
         <section className="final-cta">
           <div className="page-width">
             <Sparkles size={24} strokeWidth={1.2} className="mx-auto mb-6 text-primary" />
-            <h2 className="section-title">
-              You don’t need a tidier mind.
-              <br />
-              Just a little more room.
-            </h2>
+            <h2 className="section-title">Bring the messy version.</h2>
             <p className="section-description mx-auto mb-7">
-              Bring your thoughts as they are. We’ll start there.
+              One clear reading. One next action. A little more room.
             </p>
             <StartButton />
-            <p className="hero-fineprint">Free to start. Always at your pace.</p>
+            <p className="hero-fineprint">Free for 3 days. Always at your pace.</p>
           </div>
         </section>
       </main>
       <footer className="footer">
         <div className="page-width footer-inner">
-          <div className="flex items-center gap-2">
-            <Sparkles size={16} className="text-primary" />
-            <span className="font-display text-sm">Creator Expansion OS</span>
+          <div>
+            <span className="font-display text-base">© Creator Expansion by Indigos</span>
+            <p className="mt-2 text-xs text-muted-foreground">Indigo Atelier, West London</p>
           </div>
-          <div className="flex flex-wrap gap-6 text-xs text-muted-foreground">
+          <div className="flex flex-wrap gap-6 text-sm text-muted-foreground">
             <a href={`mailto:${product.contactEmail}`} className="hover:text-primary">
               {product.contactEmail}
             </a>
@@ -565,16 +454,12 @@ function Index() {
               className="flex items-center gap-1.5 hover:text-primary"
             >
               <MessageCircle size={12} />
-              Telegram
+              Telegram bot
             </a>
             <a href="#privacy" className="hover:text-primary">
               Privacy
             </a>
-            <a href="#faq" className="hover:text-primary">
-              FAQ
-            </a>
           </div>
-          <p className="text-[10px] text-muted-foreground">Made with room for you.</p>
         </div>
       </footer>
     </div>

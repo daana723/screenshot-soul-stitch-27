@@ -5,11 +5,14 @@ describe("Product availability and pricing", () => {
   it("offers the specified capabilities now", () => {
     expect(product.liveFeatures).toEqual([
       "brain-dump",
-      "mind-map",
-      "cognitive-insights",
+      "clear-reading",
+      "next-action",
+      "channel-drafts",
+      "account-memory",
+      "nd-model",
+      "opt-in-adaptation",
       "telegram",
       "multilingual",
-      "local-first",
       "byok",
       "managed-models",
     ]);
@@ -24,6 +27,23 @@ describe("Product availability and pricing", () => {
     expect(product.paywall).toBe("premium-model-access");
   });
   it("points free-start buttons at the live app", () => {
-    expect(product.appUrl).toBe("https://creatoros.indigos.uk/");
+    expect(product.appUrl).toBe("https://creator-os-source.vercel.app/");
+  });
+  it("includes three days of free access", () => {
+    expect(product.freeTrialDays).toBe(3);
+  });
+  it("offers a three dollar USD credit pack", () => {
+    expect(product.creditPackPrice).toBe(3);
+    expect(product.currency).toBe("USD");
+  });
+  it("offers both packs and a one-time payment without an invented amount", () => {
+    expect(product.paymentOptions).toEqual(["credit-pack", "one-time"]);
+    expect(product.paidPrice).toBeNull();
+  });
+  it("keeps adaptation opt-in", () => {
+    expect(product.adaptationDefault).toBe(false);
+  });
+  it("supports the five specified draft channels", () => {
+    expect(product.draftChannels).toEqual(["LinkedIn", "Instagram", "TikTok", "Pinterest", "X"]);
   });
 });

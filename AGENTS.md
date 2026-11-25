@@ -33,3 +33,4 @@ use the editor.
 - Keep the marketing experience on the index route with section anchors, because the requested site is explicitly one scrolling page.
 - Keep product availability and pricing rules in a shared browser-safe data module with focused tests, so upcoming capabilities cannot be presented as live.
 - Show illustrative previews as illustrations, not app screenshots, until owner-provided assets are available.
+- Keep social image metadata in the leaf route with an absolute published-origin URL derived from its asset pointer, so sharing crawlers can retrieve the branded image.
