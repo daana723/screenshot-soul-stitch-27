@@ -21,8 +21,9 @@ export const product = {
     "multilingual",
     "byok",
     "managed-models",
+    "scheduling",
   ],
-  upcomingFeatures: ["scheduling", "cross-platform-auto-posting"],
+  upcomingFeatures: ["cross-platform-auto-posting"],
   adaptationDefault: false,
   draftChannels: ["LinkedIn", "Instagram", "TikTok", "Pinterest", "X"],
 };

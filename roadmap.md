@@ -10,3 +10,6 @@
 - [x] Keep “by Indigos” only in the top-left brand and restore the original warm copy.
 - [x] Give the model, opt-in adaptation, and memory a distinctive editorial presentation.
 - [x] Verify the refined page on desktop and mobile.
+- [x] Feature the Telegram companion and live scheduled posts.
+- [x] Sharpen hero and principles copy around weighing ideas, not reducing them.
+- [x] Replace the share image with the new anti-paralysis card.

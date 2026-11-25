@@ -24,11 +24,11 @@ import {
 import { AppScreens } from "@/components/product-preview";
 import { product } from "@/lib/product";
 import contourAsset from "@/assets/quiet-contours.png.asset.json";
-import shareAsset from "@/assets/creator-expansion-share.png.asset.json";
+import shareAsset from "@/assets/creator-expansion-og.jpg.asset.json";
 
 const title = "Creator Expansion by Indigos — A capacity-aware creator workspace";
 const description =
-  "From a messy brain dump to one clear reading, one next action and drafts in your own words. A capacity-aware workspace for neurodivergent solo creators. Free for 3 days.";
+  "For ADHD and neurodivergent creators stuck in decision paralysis: dump every idea, get one clear reading of the strongest one and a single next step. Telegram companion, drafts in your voice, scheduled posts. Free for 3 days.";
 const siteUrl = "https://creator-expansion.lovable.app";
 const shareUrl = new URL(shareAsset.url, siteUrl).href;
 export const Route = createFileRoute("/")({
@@ -44,7 +44,8 @@ export const Route = createFileRoute("/")({
       { property: "og:image", content: shareUrl },
       {
         property: "og:image:alt",
-        content: "Creator Expansion by Indigos — From a messy brain dump to one clear next step.",
+        content:
+          "Creator Expansion by Indigos — Not fewer ideas. The right one, one step at a time.",
       },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: shareUrl },
@@ -69,14 +70,14 @@ const differences = [
     number: "01",
     cue: "BUILT FOR YOUR KIND OF MIND",
     title: "A fine-tuned ND model",
-    copy: "Tuned for non-linear thinking, not generic productivity advice.",
+    copy: "It weighs every idea you bring from every angle — energy, momentum, audience, what you already started — and surfaces the one with the best chance today. Nothing gets thrown away.",
   },
   {
     icon: Lightbulb,
     number: "02",
     cue: "ADAPTATION, BY YOUR CHOICE",
     title: "Self-recursive adaptation",
-    copy: "A toggle, on or off by your choice. When it’s on, Creator Expansion learns from your patterns and adapts to how you actually work over time.",
+    copy: "This is where it becomes yours. Switch it on and it learns how your ideas connect and when you actually follow through, so each reading fits you better. Switch it off any time — it never adapts behind your back.",
   },
   {
     icon: Feather,
@@ -87,16 +88,20 @@ const differences = [
   },
 ];
 const steps = [
-  { n: "01", title: "Brain dump", text: "Say the messy version. You can afford to be." },
+  {
+    n: "01",
+    title: "Brain dump",
+    text: "Say the messy version — in the app or to the Telegram companion. Every idea, all at once. You can afford to be.",
+  },
   {
     n: "02",
     title: "One clear reading",
-    text: "One reading of what you wrote, at most one question, one next action.",
+    text: "Not fewer ideas — the strongest one. It scores everything you said and returns one reading, at most one question, one next action.",
   },
   {
     n: "03",
-    title: "Drafts for your channels",
-    text: "LinkedIn, Instagram, TikTok, Pinterest or X, written from the project you’re on.",
+    title: "Drafts, then scheduled",
+    text: "LinkedIn, Instagram, TikTok, Pinterest or X, written from your own words — and scheduled, so it actually goes out.",
   },
   {
     n: "04",
@@ -104,11 +109,37 @@ const steps = [
     text: "Projects, conversations and remembered facts are stored against your account. Tomorrow starts where you stopped, on any device.",
   },
 ];
+const principles = [
+  {
+    title: "One action, not a backlog",
+    copy: "A list is another thing to fail at. The app proposes the single next step and keeps it on your dashboard.",
+  },
+  {
+    title: "Guided, not buried",
+    copy: "No extra research, no rabbit holes, no twenty tabs. One step, then the next — at the pace your day allows.",
+  },
+  {
+    title: "Your wording survives",
+    copy: "Drafts are written from your own project text and your steer box, so the output still sounds like you.",
+  },
+  {
+    title: "No trackers, nothing sold",
+    copy: "This page loads no analytics and no third-party scripts. We do not sell or share what you write.",
+  },
+];
 const faqs = [
   { q: "Do I need a diagnosis to use Creator Expansion?", a: "No." },
   {
     q: "What can I use right now?",
-    a: "Brain dump, one reading and one next action, drafts for five channels, persistent memory, and Telegram capture.",
+    a: "Brain dump, one reading and one next action, drafts for five channels, scheduled posts, persistent memory, and the Telegram companion.",
+  },
+  {
+    q: "I have ADHD and too many ideas. Will it make me drop them?",
+    a: "No. It doesn’t reduce your ideas — it weighs them. Everything you dump is kept; it simply shows which one has the best chance today and the one step to move it.",
+  },
+  {
+    q: "What does the Telegram companion do?",
+    a: "Message or voice-note @CreatorNDbot whenever a thought arrives. It lands in the same memory as the app, so the next reading already knows about it.",
   },
   { q: "What does the free 3 days include?", a: "The full app. Full access, no commitment." },
   {
@@ -129,6 +160,7 @@ function Index() {
   const nav = [
     { label: "How it works", href: "#how-it-works" },
     { label: "Why it’s different", href: "#why" },
+    { label: "Telegram", href: "#telegram" },
     { label: "Pricing", href: "#pricing" },
     { label: "FAQ", href: "#faq" },
   ];
@@ -206,17 +238,18 @@ function Index() {
           />
           <div className="page-width">
             <div className="eyebrow">
-              <Sparkles size={13} /> FOR MINDS THAT DON’T MOVE IN STRAIGHT LINES
+              <Sparkles size={13} /> FOR ADHD & NON-LINEAR CREATORS STUCK IN DECISION PARALYSIS
             </div>
             <h1>Creator Expansion</h1>
             <p className="hero-tagline">Your mind. A little more room.</p>
             <p className="hero-copy">
-              A calmer thinking space for your wonderfully non-linear mind.
-              <br className="hidden sm:block" /> Untangle your thoughts, find your patterns, and
-              create at your pace.
+              Bring every idea at once. Creator Expansion weighs them all and shows you
+              <br className="hidden sm:block" /> the one with the best chance today — and the single
+              step to move it.
             </p>
             <p className="hero-promise">
-              One clear reading. One next step sized to today. Drafts in your own words.
+              Not fewer ideas. The right one, one step at a time. Drafted in your words, scheduled
+              to go out.
             </p>
             <div className="hero-actions">
               <StartButton />
@@ -230,7 +263,7 @@ function Index() {
             <p className="hero-fineprint">Free for 3 days. No perfect routines required.</p>
             <div className="trust-line">
               <span>
-                <Send size={13} /> Browser & Telegram
+                <Send size={13} /> Telegram companion
               </span>
               <span>
                 <Feather size={13} /> Memory across devices
@@ -284,12 +317,12 @@ function Index() {
                 <br />
                 <em>
                   A space that
-                  <br />
-                  {" "}fits yours.
+                  <br /> fits yours.
                 </em>
               </h2>
               <p className="section-description">
-                It doesn’t just remember. It adapts — when you want it to.
+                It doesn’t shrink your ideas. It finds the strongest one, remembers the rest, and
+                adapts — when you want it to.
               </p>
               <div className="difference-signature" aria-hidden="true">
                 <Sparkles strokeWidth={1} />
@@ -309,6 +342,46 @@ function Index() {
                     <p className="body-copy">{copy}</p>
                   </div>
                 </article>
+              ))}
+            </div>
+          </div>
+        </section>
+        <section id="telegram" className="section tonal-band">
+          <div className="page-width roadmap-inner">
+            <div>
+              <p className="section-kicker">YOUR TELEGRAM COMPANION</p>
+              <h2 className="section-title">Catch the thought before it leaves.</h2>
+              <p className="section-description">
+                Ideas arrive on a walk, in the queue, at 2am — never at the desk. Text or voice-note
+                @CreatorNDbot and it lands in the same memory as the app. Next time you open your
+                dashboard, the reading already knows.
+              </p>
+              <Button asChild variant="gold" size="cta" className="mt-7">
+                <a href={product.telegramUrl} target="_blank" rel="noopener noreferrer">
+                  <MessageCircle size={15} />
+                  Open @CreatorNDbot
+                  <ArrowUpRight size={14} />
+                </a>
+              </Button>
+            </div>
+            <span className="status-label">
+              <span className="live-dot" /> LIVE NOW
+            </span>
+          </div>
+        </section>
+        <section id="principles" className="section">
+          <div className="page-width">
+            <p className="section-kicker">WHY IT IS BUILT THIS WAY</p>
+            <h2 className="section-title">
+              Your work should remember you.
+              <br /> It should not own you.
+            </h2>
+            <div className="steps">
+              {principles.map((item) => (
+                <div key={item.title}>
+                  <h3>{item.title}</h3>
+                  <p className="body-copy">{item.copy}</p>
+                </div>
               ))}
             </div>
           </div>
@@ -359,9 +432,9 @@ function Index() {
                   {[
                     "The full app",
                     "One clear reading & one next action",
-                    "Drafts for five channels",
+                    "Drafts for five channels & scheduled posts",
                     "Memory across sessions & devices",
-                    "Browser & Telegram capture",
+                    "Telegram companion",
                   ].map((text) => (
                     <li key={text}>
                       <Check />
@@ -404,19 +477,6 @@ function Index() {
                 </Button>
               </div>
             </div>
-          </div>
-        </section>
-        <section id="roadmap" className="section tonal-band">
-          <div className="page-width roadmap-inner">
-            <div>
-              <p className="section-kicker">ON THE ROADMAP</p>
-              <h2 className="section-title">Scheduled posting.</h2>
-              <p className="section-description">
-                In progress. We’ll call it available when it genuinely works. Everything above is
-                live today.
-              </p>
-            </div>
-            <span className="upcoming-label">UPCOMING · NOT AVAILABLE YET</span>
           </div>
         </section>
         <section id="faq" className="section">

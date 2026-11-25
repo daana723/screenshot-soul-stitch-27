@@ -15,10 +15,12 @@ describe("Product availability and pricing", () => {
       "multilingual",
       "byok",
       "managed-models",
+      "scheduling",
     ]);
   });
-  it("keeps scheduling and auto-posting upcoming, not live", () => {
-    expect(product.upcomingFeatures).toEqual(["scheduling", "cross-platform-auto-posting"]);
+  it("offers scheduled posts live and keeps only auto-posting upcoming", () => {
+    expect(product.liveFeatures).toContain("scheduling");
+    expect(product.upcomingFeatures).toEqual(["cross-platform-auto-posting"]);
     for (const feature of product.upcomingFeatures)
       expect(product.liveFeatures).not.toContain(feature);
   });
