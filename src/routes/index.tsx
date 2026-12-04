@@ -26,9 +26,9 @@ import { product } from "@/lib/product";
 import contourAsset from "@/assets/quiet-contours.png.asset.json";
 import shareAsset from "@/assets/creator-expansion-og.jpg.asset.json";
 
-const title = "Creator Expansion by Indigos — A capacity-aware creator workspace";
+const title = "Creator Expansion by Indigos — AI content workspace for non-linear creators";
 const description =
-  "For ADHD and neurodivergent creators stuck in decision paralysis: dump every idea, get one clear reading of the strongest one and a single next step. Telegram companion, drafts in your voice, scheduled posts. Free for 3 days.";
+  "Too many ideas, no clear start? Dump everything. Creator Expansion finds your strongest idea, gives you one next step, drafts posts in your own voice and schedules them. Telegram companion included. Free for 3 days.";
 const siteUrl = "https://indigos.uk";
 const shareUrl = new URL(shareAsset.url, siteUrl).href;
 export const Route = createFileRoute("/")({
@@ -49,8 +49,47 @@ export const Route = createFileRoute("/")({
       },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: shareUrl },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: description },
+      {
+        name: "keywords",
+        content:
+          "content planning app, AI content assistant, neurodivergent creators, non-linear thinkers, creator workspace, social media post scheduler, brain dump app, Telegram content bot",
+      },
     ],
     links: [{ rel: "canonical", href: siteUrl }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          name: "Creator Expansion",
+          applicationCategory: "BusinessApplication",
+          operatingSystem: "Web, Telegram",
+          url: siteUrl,
+          description,
+          image: shareUrl,
+          publisher: { "@type": "Organization", name: "Indigos", url: siteUrl },
+          offers: [
+            { "@type": "Offer", name: "3-day free trial", price: "0", priceCurrency: "USD" },
+            { "@type": "Offer", name: "Credit pack", price: "3", priceCurrency: "USD" },
+          ],
+        }),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        }),
+      },
+    ],
   }),
 });
 
@@ -116,7 +155,7 @@ const principles = [
   },
   {
     title: "Guided, not buried",
-    copy: "No extra research, no rabbit holes, no twenty tabs. One step, then the next — at the pace your day allows.",
+    copy: "No extra research, no rabbit holes, no twenty open tabs. One step, then the next — at the pace your day allows.",
   },
   {
     title: "Your wording survives",
@@ -134,7 +173,7 @@ const faqs = [
     a: "Brain dump, one reading and one next action, drafts for five channels, scheduled posts, persistent memory, and the Telegram companion.",
   },
   {
-    q: "I have ADHD and too many ideas. Will it make me drop them?",
+    q: "I have too many ideas. Will it make me drop them?",
     a: "No. It doesn’t reduce your ideas — it weighs them. Everything you dump is kept; it simply shows which one has the best chance today and the one step to move it.",
   },
   {
@@ -238,18 +277,17 @@ function Index() {
           />
           <div className="page-width">
             <div className="eyebrow">
-              <Sparkles size={13} /> FOR ADHD & NON-LINEAR CREATORS STUCK IN DECISION PARALYSIS
+              <Sparkles size={13} /> FOR CREATORS WHOSE MINDS DON’T MOVE IN STRAIGHT LINES
             </div>
             <h1>Creator Expansion</h1>
             <p className="hero-tagline">Your mind. A little more room.</p>
             <p className="hero-copy">
-              Bring every idea at once. Creator Expansion weighs them all and shows you
-              <br className="hidden sm:block" /> the one with the best chance today — and the single
-              step to move it.
+              Twelve ideas, zero posts? Bring them all at once. Creator Expansion weighs every one
+              <br className="hidden sm:block" /> and hands you the strongest — with the single step
+              that moves it today.
             </p>
             <p className="hero-promise">
-              Not fewer ideas. The right one, one step at a time. Drafted in your words, scheduled
-              to go out.
+              Keep every idea. Start the right one. Drafted in your words, scheduled to go out.
             </p>
             <div className="hero-actions">
               <StartButton />
