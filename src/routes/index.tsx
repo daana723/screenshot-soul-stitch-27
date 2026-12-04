@@ -29,7 +29,7 @@ import shareAsset from "@/assets/creator-expansion-og.jpg.asset.json";
 const title = "Creator Expansion by Indigos — A capacity-aware creator workspace";
 const description =
   "For ADHD and neurodivergent creators stuck in decision paralysis: dump every idea, get one clear reading of the strongest one and a single next step. Telegram companion, drafts in your voice, scheduled posts. Free for 3 days.";
-const siteUrl = "https://creator-expansion.lovable.app";
+const siteUrl = "https://indigos.uk";
 const shareUrl = new URL(shareAsset.url, siteUrl).href;
 export const Route = createFileRoute("/")({
   component: Index,
@@ -524,7 +524,9 @@ function Index() {
         <div className="page-width footer-inner">
           <div>
             <span className="font-display text-base">© Creator Expansion</span>
-            <p className="mt-2 text-xs text-muted-foreground">Indigo Atelier, West London</p>
+            <p className="mt-2 text-xs text-muted-foreground">
+              Founded by Dana Pan · Indigo Atelier, West London
+            </p>
           </div>
           <div className="flex flex-wrap gap-6 text-sm text-muted-foreground">
             <a href={`mailto:${product.contactEmail}`} className="hover:text-primary">
