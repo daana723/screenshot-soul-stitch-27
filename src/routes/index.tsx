@@ -23,14 +23,13 @@ import {
 } from "@/components/ui/accordion";
 import { AppScreens } from "@/components/product-preview";
 import { product } from "@/lib/product";
-import contourAsset from "@/assets/quiet-contours.png.asset.json";
-import shareAsset from "@/assets/creator-expansion-og.jpg.asset.json";
+const contourUrl = "/assets/quiet-contours.png";
 
 const title = "Creator Expansion by Indigos — AI content workspace for non-linear creators";
 const description =
   "Too many ideas, no clear start? Dump everything. Creator Expansion finds your strongest idea, gives you one next step, drafts posts in your own voice and schedules them. Telegram companion included. Free for 3 days.";
 const siteUrl = "https://indigos.uk";
-const shareUrl = new URL(shareAsset.url, siteUrl).href;
+const shareUrl = `${siteUrl}/assets/og-wheel.png`;
 export const Route = createFileRoute("/")({
   component: Index,
   head: () => ({
@@ -269,7 +268,7 @@ function Index() {
       <main id="main">
         <section className="hero">
           <img
-            src={contourAsset.url}
+            src={contourUrl}
             className="hero-art"
             alt=""
             aria-hidden="true"
@@ -395,9 +394,9 @@ function Index() {
                 dashboard, the reading already knows.
               </p>
               <Button asChild variant="gold" size="cta" className="mt-7">
-                <a href={product.telegramUrl} target="_blank" rel="noopener noreferrer">
+                <a href={product.appUrl} target="_blank" rel="noopener noreferrer">
                   <MessageCircle size={15} />
-                  Open @CreatorNDbot
+                  Pair Telegram in the app
                   <ArrowUpRight size={14} />
                 </a>
               </Button>
@@ -439,9 +438,9 @@ function Index() {
                   Your inner world belongs to you — not to someone else’s business model.
                 </p>
                 <Button asChild variant="link" className="mt-5 h-auto p-0">
-                  <a href={product.telegramUrl} target="_blank" rel="noopener noreferrer">
+                  <a href={product.appUrl} target="_blank" rel="noopener noreferrer">
                     <MessageCircle size={15} />
-                    Open Telegram bot
+                    Pair Telegram in the app
                     <ArrowUpRight />
                   </a>
                 </Button>
@@ -569,15 +568,6 @@ function Index() {
           <div className="flex flex-wrap gap-6 text-sm text-muted-foreground">
             <a href={`mailto:${product.contactEmail}`} className="hover:text-primary">
               {product.contactEmail}
-            </a>
-            <a
-              href={product.telegramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 hover:text-primary"
-            >
-              <MessageCircle size={12} />
-              Telegram bot
             </a>
             <a href="#privacy" className="hover:text-primary">
               Privacy
