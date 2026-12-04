@@ -9,9 +9,9 @@ import {
   Sparkles,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import brainDumpAsset from "@/assets/brain-dump.jpg.asset.json";
-import draftsAsset from "@/assets/drafts.jpg.asset.json";
-import nextActionAsset from "@/assets/next-action.jpg.asset.json";
+const brainDumpAsset = { url: "/assets/brain-dump.jpg" };
+const draftsAsset = { url: "/assets/drafts.jpg" };
+const nextActionAsset = { url: "/assets/next-action.jpg" };
 
 export type PreviewMode = "notes" | "map" | "insights";
 
