@@ -7,7 +7,7 @@ export const product = {
   paywall: "premium-model-access",
   paidPrice: 29 as number | null,
   // Stripe payment link for the one-time payment; paste buy.stripe.com URL here.
-  paymentLink: "",
+  paymentLink: "https://buy.stripe.com/cNi00c9po21YbwGgaq7N604",
   creditPackPrice: 3,
   currency: "USD",
   paymentOptions: ["credit-pack", "one-time"],
