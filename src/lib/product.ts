@@ -5,7 +5,9 @@ export const product = {
   freeToStart: true,
   freeTrialDays: 3,
   paywall: "premium-model-access",
-  paidPrice: null as number | null,
+  paidPrice: 29 as number | null,
+  // Stripe payment link for the one-time payment; paste buy.stripe.com URL here.
+  paymentLink: "",
   creditPackPrice: 3,
   currency: "USD",
   paymentOptions: ["credit-pack", "one-time"],

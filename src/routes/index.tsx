@@ -72,6 +72,7 @@ export const Route = createFileRoute("/")({
           publisher: { "@type": "Organization", name: "Indigos", url: siteUrl },
           offers: [
             { "@type": "Offer", name: "3-day free trial", price: "0", priceCurrency: "USD" },
+            { "@type": "Offer", name: "Premium model access (one-time, founding price)", price: "29", priceCurrency: "USD" },
             { "@type": "Offer", name: "Credit pack", price: "3", priceCurrency: "USD" },
           ],
         }),
@@ -166,7 +167,6 @@ const principles = [
   },
 ];
 const faqs = [
-  { q: "Do I need a diagnosis to use Creator Expansion?", a: "No." },
   {
     q: "What can I use right now?",
     a: "Brain dump, one reading and one next action, drafts for five channels, scheduled posts, persistent memory, and the Telegram companion.",
@@ -185,8 +185,8 @@ const faqs = [
     a: "They’re stored against your account so your work continues across devices. Never sold, never shared.",
   },
   {
-    q: "How can I pay for premium model access?",
-    a: "Choose a $3 credit pack or a one-time payment. The one-time amount is still being decided; we’ll show it clearly before you pay.",
+    q: "What does the one-time payment unlock?",
+    a: "$29 once, founding price. Premium model access, yours for good. Bringing your own Buffer key stays free, always.",
   },
   {
     q: "Does it adapt automatically?",
@@ -488,9 +488,16 @@ function Index() {
                 </div>
                 <h3 className="mt-4">Premium model access</h3>
                 <p className="body-copy mt-4">
-                  Choose a credit pack or a one-time payment. More model choice, when it’s useful to
-                  you.
+                  One payment, yours for good. More model choice, when it’s useful to you. Bringing
+                  your own Buffer key stays free.
                 </p>
+                <div className="payment-option">
+                  <span>One-time payment</span>
+                  <strong>
+                    ${product.paidPrice}
+                    <small> USD, founding price</small>
+                  </strong>
+                </div>
                 <div className="payment-option">
                   <span>Credit pack</span>
                   <strong>
@@ -498,17 +505,14 @@ function Index() {
                     <small> USD / pack</small>
                   </strong>
                 </div>
-                <div className="payment-option">
-                  <span>One-time payment</span>
-                  <span className="text-muted-foreground">Price to be confirmed</span>
-                </div>
-                <p className="body-copy mt-5">
-                  We’re still deciding the one-time amount. You’ll see the price clearly before you
-                  pay.
-                </p>
                 <Button asChild variant="quiet" size="cta" className="mt-6">
-                  <a href={`mailto:${product.contactEmail}?subject=Premium%20model%20access`}>
-                    Ask about premium access
+                  <a
+                    href={
+                      product.paymentLink ||
+                      `mailto:${product.contactEmail}?subject=Premium%20model%20access`
+                    }
+                  >
+                    Get premium access
                     <ArrowUpRight />
                   </a>
                 </Button>
