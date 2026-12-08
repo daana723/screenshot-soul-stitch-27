@@ -71,8 +71,8 @@ export const Route = createFileRoute("/")({
           image: shareUrl,
           publisher: { "@type": "Organization", name: "Indigos", url: siteUrl },
           offers: [
-            { "@type": "Offer", name: "3-day free trial", price: "0", priceCurrency: "USD" },
-            { "@type": "Offer", name: "Premium model access (one-time, founding price)", price: "29", priceCurrency: "USD" },
+            { "@type": "Offer", name: "3-day free trial", price: "0", priceCurrency: "GBP" },
+            { "@type": "Offer", name: "Premium model access (one-time, founding price)", price: "29", priceCurrency: "GBP" },
             { "@type": "Offer", name: "Credit pack (30 generations)", price: "3", priceCurrency: "GBP" },
           ],
         }),
@@ -186,7 +186,7 @@ const faqs = [
   },
   {
     q: "What does the one-time payment unlock?",
-    a: "$29 once, founding price. Premium model access, yours for good. Bringing your own Buffer key stays free, always.",
+    a: "£29 once, founding price. Premium model access, yours for good. Bringing your own Buffer key stays free, always.",
   },
   {
     q: "Does it adapt automatically?",
@@ -494,8 +494,8 @@ function Index() {
                 <div className="payment-option">
                   <span>One-time payment</span>
                   <strong>
-                    ${product.paidPrice}
-                    <small> USD, founding price</small>
+                    £{product.paidPrice}
+                    <small> founding price</small>
                   </strong>
                 </div>
                 <Button asChild variant="quiet" size="cta" className="mt-4 w-full">

@@ -11,7 +11,7 @@ export const product = {
   creditPackPrice: 3,
   creditPackGenerations: 30,
   creditPackLink: "https://buy.stripe.com/eVqcMYbxweOKeIS3nE7N602",
-  currency: "USD",
+  currency: "GBP",
   paymentOptions: ["credit-pack", "one-time"],
   liveFeatures: [
     "brain-dump",
