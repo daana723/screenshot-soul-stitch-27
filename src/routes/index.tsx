@@ -498,24 +498,22 @@ function Index() {
                     <small> USD, founding price</small>
                   </strong>
                 </div>
-                <div className="payment-option">
-                  <span>Credit pack</span>
-                  <strong>
-                    ${product.creditPackPrice}
-                    <small> USD / pack</small>
-                  </strong>
-                </div>
-                <Button asChild variant="quiet" size="cta" className="mt-6">
-                  <a
-                    href={
-                      product.paymentLink ||
-                      `mailto:${product.contactEmail}?subject=Premium%20model%20access`
-                    }
-                  >
+                <Button asChild variant="quiet" size="cta" className="mt-4 w-full">
+                  <a href={product.paymentLink} target="_blank" rel="noopener noreferrer">
                     Get premium access
                     <ArrowUpRight />
                   </a>
                 </Button>
+                <div className="my-5 border-t border-border" />
+                <div className="payment-option opacity-70">
+                  <span>
+                    Credit pack <small className="text-muted-foreground">small top-ups</small>
+                  </span>
+                  <strong>
+                    ${product.creditPackPrice}
+                    <small> USD / pack · coming soon in the app</small>
+                  </strong>
+                </div>
               </div>
             </div>
           </div>
