@@ -73,7 +73,7 @@ export const Route = createFileRoute("/")({
           offers: [
             { "@type": "Offer", name: "3-day free trial", price: "0", priceCurrency: "USD" },
             { "@type": "Offer", name: "Premium model access (one-time, founding price)", price: "29", priceCurrency: "USD" },
-            { "@type": "Offer", name: "Credit pack", price: "3", priceCurrency: "USD" },
+            { "@type": "Offer", name: "Credit pack (30 generations)", price: "3", priceCurrency: "GBP" },
           ],
         }),
       },
@@ -505,15 +505,21 @@ function Index() {
                   </a>
                 </Button>
                 <div className="my-5 border-t border-border" />
-                <div className="payment-option opacity-70">
+                <div className="payment-option">
                   <span>
-                    Credit pack <small className="text-muted-foreground">small top-ups</small>
+                    Credit pack <small className="text-muted-foreground">30 generations</small>
                   </span>
                   <strong>
-                    ${product.creditPackPrice}
-                    <small> USD / pack · coming soon in the app</small>
+                    £{product.creditPackPrice}
+                    <small> one-time</small>
                   </strong>
                 </div>
+                <Button asChild variant="outline" size="cta" className="mt-3 w-full">
+                  <a href={product.creditPackLink} target="_blank" rel="noopener noreferrer">
+                    Buy a credit pack
+                    <ArrowUpRight />
+                  </a>
+                </Button>
               </div>
             </div>
           </div>

@@ -9,6 +9,8 @@ export const product = {
   // Stripe payment link for the one-time payment; paste buy.stripe.com URL here.
   paymentLink: "https://buy.stripe.com/cNi00c9po21YbwGgaq7N604",
   creditPackPrice: 3,
+  creditPackGenerations: 30,
+  creditPackLink: "https://buy.stripe.com/eVqcMYbxweOKeIS3nE7N602",
   currency: "USD",
   paymentOptions: ["credit-pack", "one-time"],
   liveFeatures: [
